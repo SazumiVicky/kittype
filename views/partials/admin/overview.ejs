@@ -1,0 +1,26 @@
+<dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
+  <% for (const [sazumi_label, sazumi_number] of sazumi_overview.numbers) { %>
+    <div class="flex flex-col-reverse">
+      <dt class="text-sm text-muted"><%= sazumi_label %></dt>
+      <dd class="text-4xl font-bold tracking-tight tabular-nums md:text-5xl"><%= sazumi_number %></dd>
+    </div>
+  <% } %>
+</dl>
+<h2 class="mt-14 text-2xl font-bold tracking-tight">Runs in the last 14 days</h2>
+<%- include('../chart', { sazumi_kind: 'bar', sazumi_unit: 'runs', sazumi_name: 'Runs per day', sazumi_points: sazumi_overview.activity }) %>
+
+<h2 class="mt-14 text-2xl font-bold tracking-tight">Announcement</h2>
+<form method="post" action="/admin/announcement" class="mt-3 flex max-w-2xl flex-wrap items-end gap-4">
+  <div class="min-w-0 flex-1 basis-60">
+    <label for="text" class="text-sm text-muted">Shown at the top of every page. Leave empty to remove it.</label>
+    <input id="text" name="text" value="<%= sazumi_announcement %>" maxlength="160" autocomplete="off" class="field">
+  </div>
+  <button class="btn">Save</button>
+</form>
+
+<h2 class="mt-14 text-2xl font-bold tracking-tight">Newest users</h2>
+<ul class="mt-3 divide-y divide-line">
+  <% for (const sazumi_row of sazumi_overview.recent) { %>
+    <li><a href="/admin/users/<%= sazumi_row._id %>" class="flex min-h-12 items-center justify-between gap-4 hover:text-eye"><span class="truncate font-semibold"><%= sazumi_row.username %></span><span class="text-sm text-muted"><%= sazumi_date(sazumi_row.created_at) %></span></a></li>
+  <% } %>
+</ul>

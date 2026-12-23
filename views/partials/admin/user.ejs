@@ -1,0 +1,90 @@
+<%
+const { person: sazumi_person, results: sazumi_results, reports: sazumi_reports, tickets: sazumi_tickets, logins: sazumi_logins } = sazumi_found;
+const sazumi_isBanned = sazumi_person.banned_until > new Date();
+const sazumi_base = `/admin/users/${sazumi_person._id}`;
+%>
+<div class="mt-10 flex flex-wrap items-end justify-between gap-x-6">
+  <div class="min-w-0">
+    <h2 class="truncate text-3xl font-bold tracking-tight"><%= sazumi_person.username %><% if (sazumi_person.suspended) { %> <%- include('../label', { sazumi_text: 'Suspended' }) %><% } %><% if (sazumi_isBanned) { %> <%- include('../label', { sazumi_text: 'Banned' }) %><% } %></h2>
+    <p class="mt-1 text-muted">Joined <%= sazumi_date(sazumi_person.created_at) %>, logged in on <%= sazumi_logins %> <%= sazumi_logins === 1 ? 'device' : 'devices' %></p>
+    <% if (sazumi_isBanned) { %><p class="mt-1 font-semibold text-nose">Off the leaderboard until <%= sazumi_date(sazumi_person.banned_until) %>.<% if (sazumi_person.ban_reason) { %> <%= sazumi_person.ban_reason %><% } %></p><% } %>
+  </div>
+  <% if (!sazumi_person.suspended) { %><a href="/u/<%= sazumi_person.username %>" class="btn-plain -ml-4">View public profile</a><% } %>
+</div>
+
+<% if (sazumi_temporary) { %>
+  <p role="status" class="mt-6">New password <strong class="select-all font-mono text-eye"><%= sazumi_temporary %></strong><br><span class="text-muted">Copy it now. It will not be shown again.</span></p>
+<% } %>
+
+<h3 class="mt-10 text-xl font-bold tracking-tight">Access</h3>
+<div class="mt-2">
+  <form method="post" action="<%= sazumi_base %>/action" class="flex flex-wrap items-center gap-x-2">
+    <% if (sazumi_isBanned) { %>
+      <button name="action" value="unban" class="btn">Unban</button>
+    <% } else { %>
+      <label for="days" class="text-muted">Leaderboard ban</label>
+      <select id="days" name="days" class="field w-auto">
+        <option value="7">7 days</option><option value="30">30 days</option><option value="365">1 year</option>
+      </select>
+      <label for="reason" class="sr-only">Reason the user will see</label>
+      <input id="reason" name="reason" maxlength="160" placeholder="Reason, shown to the user" autocomplete="off" class="field sm:w-64">
+      <button name="action" value="ban" class="btn-plain hover:text-nose">Ban</button>
+    <% } %>
+  </form>
+  <div class="-ml-4 mt-2 flex flex-wrap">
+  <form method="post" action="<%= sazumi_base %>/action" class="contents">
+    <button name="action" value="<%= sazumi_person.suspended ? 'restore' : 'suspend' %>" class="btn-plain <%= sazumi_person.suspended ? 'hover:text-eye' : 'hover:text-nose' %>"><%= sazumi_person.suspended ? 'Restore account' : 'Suspend account' %></button>
+    <button name="action" value="logout" class="btn-plain">Log out everywhere</button>
+  </form>
+  <button type="button" data-open-modal="reset-password" class="btn-plain">Reset password</button>
+  <button type="button" data-open-modal="clear-scores" class="btn-plain hover:text-nose">Clear scores</button>
+  <button type="button" data-open-modal="delete-user" class="btn-plain hover:text-nose">Delete account</button>
+  </div>
+</div>
+
+<h3 class="mt-12 text-xl font-bold tracking-tight">Message</h3>
+<form method="post" action="<%= sazumi_base %>/message" class="mt-2 flex max-w-2xl items-end gap-4">
+  <div class="min-w-0 flex-1">
+    <label for="message" class="text-sm text-muted">Lands in their support chat</label>
+    <textarea id="message" name="message" required maxlength="1000" rows="2" class="field h-auto resize-none py-2"></textarea>
+  </div>
+  <button class="btn">Send</button>
+</form>
+
+<h3 class="mt-12 text-xl font-bold tracking-tight">Profile</h3>
+<form method="post" action="<%= sazumi_base %>" class="mt-4 grid max-w-2xl gap-x-8 gap-y-6 md:grid-cols-2">
+  <%- include('../profile-fields') %>
+  <% if (sazumi_error) { %><p role="alert" class="font-semibold text-nose md:col-span-2"><%= sazumi_error %></p><% } %>
+  <div class="md:col-span-2"><button class="btn">Save profile</button></div>
+</form>
+
+<% if (sazumi_reports.length) { %>
+  <h3 class="mt-12 text-xl font-bold tracking-tight">Reports</h3>
+  <ul class="mt-2 divide-y divide-line">
+    <% for (const sazumi_row of sazumi_reports) { %>
+      <li class="py-3"><p><%= sazumi_reasons[sazumi_row.reason] %> <span class="text-sm text-muted"><%= sazumi_row.status %>, <%= sazumi_date(sazumi_row.created_at) %></span></p><% if (sazumi_row.details) { %><p class="mt-1 whitespace-pre-line break-words text-muted"><%= sazumi_row.details %></p><% } %></li>
+    <% } %>
+  </ul>
+<% } %>
+
+<% if (sazumi_tickets.length) { %>
+  <h3 class="mt-12 text-xl font-bold tracking-tight">Support</h3>
+  <ul class="mt-2 divide-y divide-line">
+    <% for (const sazumi_row of sazumi_tickets) { %>
+      <li><a href="/admin/support/<%= sazumi_row._id %>" class="flex min-h-12 items-center justify-between gap-4 hover:text-eye"><span class="truncate font-semibold"><%= sazumi_row.messages[0]?.text %></span><span class="text-sm text-muted"><%= sazumi_row.status %></span></a></li>
+    <% } %>
+  </ul>
+<% } %>
+
+<h3 class="mt-12 text-xl font-bold tracking-tight">Latest runs</h3>
+<% if (sazumi_results.length) { %>
+  <ul class="mt-2 divide-y divide-line">
+    <% for (const sazumi_row of sazumi_results) { %><%- include('run', { sazumi_row, sazumi_owner: '', sazumi_back: 'user' }) %><% } %>
+  </ul>
+<% } else { %>
+  <p class="mt-2 text-muted">No runs yet.</p>
+<% } %>
+
+<%- include('../modal', { sazumi_id: 'reset-password', sazumi_heading: 'Reset this password?', sazumi_text: 'The user gets logged out everywhere and needs the new password from you.', sazumi_action: `${sazumi_base}/password`, sazumi_button: 'Reset password' }) %>
+<%- include('../modal', { sazumi_id: 'clear-scores', sazumi_heading: 'Clear all scores?', sazumi_text: 'Every run and personal best goes away. This cannot be undone.', sazumi_action: `${sazumi_base}/action`, sazumi_button: 'Clear scores', sazumi_choice: 'clear' }) %>
+<%- include('../modal', { sazumi_id: 'delete-user', sazumi_heading: 'Delete this account?', sazumi_text: 'The account, its scores, and its messages go away. This cannot be undone.', sazumi_action: `${sazumi_base}/action`, sazumi_button: 'Delete account', sazumi_choice: 'delete' }) %>

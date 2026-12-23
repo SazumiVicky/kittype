@@ -1,0 +1,12 @@
+<section data-chat="<%= sazumi_source %>" aria-label="Chat" class="mt-6 max-w-2xl">
+  <ol data-messages role="log" tabindex="0" aria-label="Messages" class="flex h-[45dvh] min-h-56 flex-col gap-4 overflow-y-auto border-y border-line py-5"><%- include('messages') %></ol>
+  <form method="post" action="<%= sazumi_action %>" class="mt-4 flex items-end gap-4">
+    <div class="min-w-0 flex-1">
+      <label for="message" class="sr-only">Message</label>
+      <textarea id="message" name="message" required maxlength="1000" rows="2" placeholder="Write a message" class="field h-auto resize-none py-2"></textarea>
+    </div>
+    <button class="btn">Send</button>
+  </form>
+  <p data-chat-error role="alert" class="mt-3 font-semibold text-nose" hidden></p>
+</section>
+<script type="module" src="/js/chat.js"></script>

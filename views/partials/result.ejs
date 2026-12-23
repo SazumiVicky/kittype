@@ -1,0 +1,24 @@
+<section data-result hidden aria-labelledby="result-title">
+  <h2 id="result-title" data-result-title tabindex="-1" class="rise text-2xl font-bold tracking-tight outline-none md:text-3xl"></h2>
+  <p class="rise mt-4 flex items-baseline gap-3 [animation-delay:60ms]">
+    <span data-score="wpm" class="text-8xl font-bold leading-none tracking-tighter tabular-nums md:text-[11rem]"></span>
+    <span class="text-xl text-muted md:text-3xl">WPM</span>
+  </p>
+  <dl class="rise mt-10 grid grid-cols-2 gap-x-6 gap-y-6 [animation-delay:120ms] sm:grid-cols-3 md:flex md:gap-14">
+    <% for (const [sazumi_key, sazumi_label] of [['accuracy', 'Accuracy'], ['consistency', 'Consistency'], ['cpm', 'CPM'], ['errors', 'Errors'], ['best', 'Your best'], ['position', 'Rank']]) { %>
+      <div data-score-box="<%= sazumi_key %>" class="flex flex-col-reverse">
+        <dt class="text-sm text-muted"><%= sazumi_label %></dt>
+        <dd data-score="<%= sazumi_key %>" class="text-3xl font-bold tabular-nums"></dd>
+      </div>
+    <% } %>
+  </dl>
+  <p data-result-note class="rise mt-8 max-w-prose text-lg text-muted [animation-delay:180ms]"></p>
+  <div class="rise mt-8 flex flex-wrap gap-2 [animation-delay:240ms]">
+    <button type="button" data-restart class="btn">Try again</button>
+    <% if (sazumi_user) { %>
+      <a data-board href="/leaderboard" class="btn-plain">See leaderboard</a>
+    <% } else { %>
+      <a href="/register" class="btn-plain">Create account</a>
+    <% } %>
+  </div>
+</section>

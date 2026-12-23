@@ -1,0 +1,6 @@
+<% for (const sazumi_message of sazumi_messages) { const sazumi_isMine = sazumi_message.author === sazumi_side; %>
+  <li data-at="<%= sazumi_message.created_at.getTime() %>" class="flex max-w-[85%] flex-col <%= sazumi_isMine ? 'items-end self-end' : 'items-start self-start' %>">
+    <p class="max-w-full whitespace-pre-line break-words rounded-xl px-4 py-2.5 <%= sazumi_isMine ? 'bg-ink text-coat' : 'bg-line/50' %>"><%= sazumi_message.text %></p>
+    <p class="mt-1 text-xs text-muted"><%= sazumi_isMine ? 'You' : sazumi_other %>, <%= sazumi_date(sazumi_message.created_at) %></p>
+  </li>
+<% } %>

@@ -1,0 +1,89 @@
+<%- include('../partials/top') %>
+<%
+const { stats: sazumi_stats, bests: sazumi_bests, history: sazumi_history, page: sazumi_page, pages: sazumi_pages } = sazumi_profile;
+const sazumi_labels = { desktop: 'Desktop', mobile: 'Mobile' };
+const sazumi_states = { legitimate: 'Counted', suspicious: 'On hold', rejected: 'Not counted' };
+const sazumi_length = (sazumi_item) => (sazumi_item.mode === 'words' ? `${sazumi_item.duration} words` : `${sazumi_item.duration}s`);
+const sazumi_link = ({ page: sazumi_next }) => `/profile?page=${sazumi_next}`;
+const sazumi_format = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' });
+%>
+<div class="pt-4 md:pt-8">
+  <%- include('../partials/person') %>
+  <% if (sazumi_user.banned_until > Date.now()) { %>
+    <p class="mt-6 max-w-prose font-semibold text-nose">You are off the leaderboard until <%= sazumi_format.format(sazumi_user.banned_until) %>.<% if (sazumi_user.ban_reason) { %> <%= sazumi_user.ban_reason %><% } %> <a href="/support" class="text-link">Ask support</a></p>
+  <% } %>
+  <div class="mt-6 flex flex-wrap items-center gap-2">
+    <a href="/profile/edit" class="btn">Edit profile</a>
+    <a href="/u/<%= sazumi_user.username %>" class="btn-plain">View public profile</a>
+    <form method="post" action="/logout"><button class="btn-plain">Log out</button></form>
+  </div>
+</div>
+
+<% if (sazumi_history.length) { %>
+  <% if (sazumi_bests.length) { %>
+    <%- include('../partials/bests', { sazumi_bests }) %>
+  <% } %>
+
+  <h2 class="mt-14 text-2xl font-bold tracking-tight">Your progress</h2>
+  <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+    <% for (const [sazumi_label, sazumi_number] of [['Day streak', sazumi_stats.streak], ['Longest streak', sazumi_stats.longest], ['Tests counted', sazumi_stats.tests], ['Average WPM, last 10', sazumi_stats.average]]) { %>
+      <div class="flex flex-col-reverse">
+        <dt class="text-sm text-muted"><%= sazumi_label %></dt>
+        <dd class="text-4xl font-bold tracking-tight tabular-nums"><%= sazumi_number %></dd>
+      </div>
+    <% } %>
+  </dl>
+  <% if (sazumi_stats.points.length > 1) { %>
+    <h3 class="mt-10 font-semibold">WPM over your last <%= sazumi_stats.points.length %> counted tests</h3>
+    <%- include('../partials/chart', { sazumi_kind: 'line', sazumi_unit: 'WPM', sazumi_name: 'WPM in your latest tests', sazumi_points: sazumi_stats.points }) %>
+  <% } %>
+  <%- include('../partials/achievements', { sazumi_items: sazumi_stats.achievements }) %>
+
+  <h2 class="mt-14 text-2xl font-bold tracking-tight">History</h2>
+  <table class="mt-3 w-full text-left tabular-nums">
+    <thead class="border-b border-line text-sm text-muted">
+      <tr>
+        <th scope="col" class="py-3 font-normal">WPM</th>
+        <th scope="col" class="py-3 font-normal">Accuracy</th>
+        <th scope="col" class="hidden py-3 font-normal md:table-cell">CPM</th>
+        <th scope="col" class="hidden py-3 font-normal md:table-cell">Consistency</th>
+        <th scope="col" class="hidden py-3 font-normal md:table-cell">Errors</th>
+        <th scope="col" class="hidden py-3 font-normal md:table-cell">Device</th>
+        <th scope="col" class="py-3 font-normal">Length</th>
+        <th scope="col" class="py-3 font-normal">Status</th>
+        <th scope="col" class="hidden py-3 text-right font-normal sm:table-cell">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const sazumi_run of sazumi_history) { %>
+        <tr class="h-13">
+          <td class="text-lg font-bold"><%= sazumi_run.wpm %></td>
+          <td><%= sazumi_run.accuracy %>%</td>
+          <td class="hidden md:table-cell"><%= sazumi_run.cpm %></td>
+          <td class="hidden md:table-cell"><%= sazumi_run.consistency %>%</td>
+          <td class="hidden md:table-cell"><%= sazumi_run.mistakes %></td>
+          <td class="hidden md:table-cell"><%= sazumi_labels[sazumi_run.device] %></td>
+          <td><%= sazumi_length(sazumi_run) %></td>
+          <td class="<%= sazumi_run.status === 'legitimate' ? 'text-muted' : 'text-nose' %>"><%= sazumi_states[sazumi_run.status] %></td>
+          <td class="hidden text-right text-muted sm:table-cell"><%= sazumi_format.format(sazumi_run.created_at) %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+  <%- include('../partials/pager', { sazumi_page, sazumi_pages, sazumi_link }) %>
+<% } else { %>
+  <div class="py-20">
+    <p class="text-lg text-muted">Your runs will show up here.</p>
+    <a href="/" class="btn mt-6">Take a test</a>
+  </div>
+<% } %>
+
+<button type="button" data-open-modal="delete-account" class="btn-plain -ml-4 mt-12 self-start hover:text-nose">Delete account</button>
+<%- include('../partials/modal', {
+  sazumi_id: 'delete-account',
+  sazumi_heading: 'Delete your account?',
+  sazumi_text: 'Your scores and history go with it. This cannot be undone.',
+  sazumi_action: '/profile/delete',
+  sazumi_button: 'Delete account'
+}) %>
+<%- include('../partials/bottom') %>

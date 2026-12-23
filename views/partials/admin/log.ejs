@@ -1,0 +1,10 @@
+<% if (sazumi_list.rows.length) { %>
+  <ul class="mt-6 divide-y divide-line">
+    <% for (const sazumi_row of sazumi_list.rows) { %>
+      <li class="flex min-h-12 flex-wrap items-center justify-between gap-x-4 py-2"><span><%= sazumi_row.action %> <span class="font-semibold"><%= sazumi_row.target %></span></span><span class="text-sm text-muted"><%= sazumi_date(sazumi_row.created_at) %></span></li>
+    <% } %>
+  </ul>
+<% } else { %>
+  <p class="py-16 text-muted">Nothing here yet.</p>
+<% } %>
+<%- include('../pager', { sazumi_page: sazumi_list.page, sazumi_pages: sazumi_list.pages, sazumi_link }) %>

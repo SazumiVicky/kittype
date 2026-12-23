@@ -1,0 +1,27 @@
+<%- include('../partials/top') %>
+<div class="w-full max-w-2xl pt-4 md:pt-8">
+  <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Edit profile</h1>
+  <form method="post" action="/profile/edit" class="mt-10 grid gap-x-8 gap-y-6 md:grid-cols-2">
+    <%- include('../partials/profile-fields') %>
+    <% if (sazumi_error) { %><p role="alert" class="font-semibold text-nose md:col-span-2"><%= sazumi_error %></p><% } %>
+    <div class="flex gap-2 md:col-span-2">
+      <button class="btn">Save profile</button>
+      <a href="/profile" class="btn-plain">Cancel</a>
+    </div>
+  </form>
+
+  <h2 class="mt-16 text-2xl font-bold tracking-tight">Password</h2>
+  <form method="post" action="/profile/password" class="mt-5 grid gap-x-8 gap-y-6 md:grid-cols-2">
+    <div>
+      <label for="current" class="text-sm text-muted">Current password</label>
+      <input id="current" name="current" type="password" required maxlength="128" autocomplete="current-password" class="field">
+    </div>
+    <div>
+      <label for="password" class="text-sm text-muted">New password, at least 8 characters</label>
+      <input id="password" name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" class="field">
+    </div>
+    <% if (sazumi_passwordError) { %><p role="alert" class="font-semibold text-nose md:col-span-2"><%= sazumi_passwordError %></p><% } %>
+    <div class="md:col-span-2"><button class="btn">Change password</button></div>
+  </form>
+</div>
+<%- include('../partials/bottom') %>

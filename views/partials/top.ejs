@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= sazumi_title ? `${sazumi_title} | ` : '' %>Kittype - Powered By PT SAZUMI CLOUD INC.</title>
+  <meta name="description" content="Type fast. Stay sharp. Test your typing speed and climb the desktop and mobile leaderboards.">
+  <meta name="theme-color" content="#e3e8ee">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/ui.js"></script>
+</head>
+<body class="flex min-h-dvh flex-col font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-coat focus:p-3">Skip to content</a>
+  <%- include('header') %>
+  <main id="main" class="mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 md:px-10">

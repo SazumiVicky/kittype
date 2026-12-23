@@ -1,0 +1,17 @@
+<%- include('../partials/top') %>
+<div class="mb-6 flex flex-col gap-4 pt-4 md:mb-8 md:flex-row md:items-end md:justify-between md:pt-8">
+  <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Leaderboard</h1>
+  <form action="/leaderboard" data-search role="search" class="relative md:w-64">
+    <input type="hidden" name="device" value="<%= sazumi_device %>">
+    <input type="hidden" name="mode" value="<%= sazumi_mode %>">
+    <input type="hidden" name="duration" value="<%= sazumi_duration %>">
+    <label for="search" class="sr-only">Search users</label>
+    <input id="search" type="search" name="search" value="<%= sazumi_search %>" maxlength="16" placeholder="Find a user" autocomplete="off" class="field pr-9">
+    <button class="absolute right-0 top-0 grid h-12 w-9 place-items-center text-muted hover:text-ink" aria-label="Search"><%- sazumi_icon('magnifying-glass') %></button>
+  </form>
+</div>
+<div data-leaderboard class="transition-opacity duration-200 aria-busy:opacity-50">
+  <%- include('../partials/leaderboard') %>
+</div>
+<script type="module" src="/js/leaderboard.js"></script>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,23 @@
+<%- include('filters', { sazumi_key: 'status', sazumi_chosen: sazumi_status, sazumi_options: [['open', 'Open'], ['resolved', 'Resolved'], ['dismissed', 'Dismissed']] }) %>
+<% if (sazumi_list.rows.length) { %>
+  <ul class="mt-3 divide-y divide-line">
+    <% for (const sazumi_row of sazumi_list.rows) { %>
+      <li class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
+        <div class="min-w-0 max-w-prose">
+          <p><a href="/admin/users/<%= sazumi_row.target_id %>" class="font-semibold hover:underline"><%= sazumi_row.names.target_id || 'Deleted user' %></a>, <%= sazumi_reasons[sazumi_row.reason] %></p>
+          <% if (sazumi_row.details) { %><p class="mt-1 whitespace-pre-line break-words"><%= sazumi_row.details %></p><% } %>
+          <p class="mt-1 text-sm text-muted">From <a href="/admin/users/<%= sazumi_row.reporter_id %>" class="hover:underline"><%= sazumi_row.names.reporter_id || 'deleted user' %></a>, <%= sazumi_date(sazumi_row.created_at) %></p>
+        </div>
+        <% if (sazumi_row.status === 'open') { %>
+          <form method="post" action="/admin/reports/<%= sazumi_row._id %>" class="-ml-4 flex">
+            <button name="status" value="resolved" class="btn-plain hover:text-eye">Resolve</button>
+            <button name="status" value="dismissed" class="btn-plain">Dismiss</button>
+          </form>
+        <% } %>
+      </li>
+    <% } %>
+  </ul>
+<% } else { %>
+  <p class="py-16 text-muted">No reports here.</p>
+<% } %>
+<%- include('../pager', { sazumi_page: sazumi_list.page, sazumi_pages: sazumi_list.pages, sazumi_link }) %>

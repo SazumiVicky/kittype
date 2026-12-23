@@ -1,0 +1,36 @@
+<% if (sazumi_announcement) { %>
+  <aside data-quiet data-announcement aria-label="Announcement" class="bg-ink text-coat" hidden>
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 md:px-10">
+      <p class="min-w-0 break-words py-2.5 font-semibold"><%= sazumi_announcement %></p>
+      <button type="button" aria-label="Close" class="-mr-3 grid size-11 shrink-0 place-items-center"><%- sazumi_icon('x') %></button>
+    </div>
+  </aside>
+<% } %>
+<header data-quiet class="mx-auto w-full max-w-6xl px-5 md:px-10">
+  <div class="flex h-18 items-center justify-between md:h-24">
+    <a href="/" class="flex min-h-11 items-center gap-2.5 text-2xl font-bold tracking-tight">
+      <%- include('logo') %>
+      Kittype
+    </a>
+    <div class="flex items-center gap-1 md:gap-4">
+    <nav aria-label="Main" class="hidden items-center gap-4 md:flex">
+      <%- include('navigation') %>
+    </nav>
+    <% if (sazumi_user) { %>
+      <a href="/notifications" data-bell aria-label="Notifications" class="relative grid size-11 place-items-center md:-mr-2.5">
+        <%- sazumi_icon('bell') %>
+        <span data-bell-count class="absolute right-0 top-0.5 min-w-5 rounded-full bg-nose px-1.5 text-center text-xs font-bold leading-5 text-coat tabular-nums" hidden></span>
+      </a>
+    <% } %>
+    <button type="button" data-menu-button aria-expanded="false" aria-controls="menu" aria-label="Menu" class="group -mr-2.5 grid size-11 place-items-center md:hidden">
+      <span class="group-aria-expanded:hidden"><%- sazumi_icon('list') %></span>
+      <span class="hidden group-aria-expanded:block"><%- sazumi_icon('x') %></span>
+    </button>
+    </div>
+  </div>
+  <div id="menu" class="menu md:hidden">
+    <nav aria-label="Mobile" class="flex flex-col items-start overflow-hidden text-xl">
+      <%- include('navigation') %>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,75 @@
+<%
+const { rows: sazumi_rows, page: sazumi_page, pages: sazumi_pages } = sazumi_board;
+const sazumi_labels = { desktop: 'Desktop', mobile: 'Mobile' };
+const sazumi_podium = sazumi_page === 1 && !sazumi_search ? sazumi_rows.slice(0, 3) : [];
+const sazumi_places = ['order-2 md:h-32', 'order-1 md:h-22', 'order-3 md:h-14'];
+const sazumi_heights = ['h-24', 'h-16', 'h-11'];
+%>
+<div class="-ml-2 flex flex-wrap justify-between gap-x-8">
+  <nav aria-label="Device" class="flex">
+    <% for (const sazumi_name of ['desktop', 'mobile']) { %>
+      <a href="<%= sazumi_link({ device: sazumi_name }) %>" data-board-link class="choice gap-2"<% if (sazumi_name === sazumi_device) { %> aria-current="true"<% } %>><%- sazumi_icon(sazumi_name === 'mobile' ? 'device-mobile' : 'desktop') %> <%= sazumi_labels[sazumi_name] %></a>
+    <% } %>
+  </nav>
+  <nav aria-label="Test type and length" class="flex flex-wrap">
+    <% for (const [sazumi_name, sazumi_label] of [['time', 'Time'], ['words', 'Words']]) { %>
+      <a href="<%= sazumi_link({ mode: sazumi_name, duration: sazumi_name === sazumi_mode ? sazumi_duration : sazumi_lengths[sazumi_name][1] }) %>" data-board-link class="choice <%= sazumi_name === 'words' ? 'mr-6' : '' %>"<% if (sazumi_name === sazumi_mode) { %> aria-current="true"<% } %>><%= sazumi_label %></a>
+    <% } %>
+    <% for (const sazumi_option of sazumi_lengths[sazumi_mode]) { %>
+      <a href="<%= sazumi_link({ duration: sazumi_option }) %>" data-board-link class="choice"<% if (sazumi_option === sazumi_duration) { %> aria-current="true"<% } %>><%= sazumi_option %><%= sazumi_mode === 'time' ? 's' : '' %></a>
+    <% } %>
+  </nav>
+</div>
+
+<% if (sazumi_podium.length) { %>
+  <ol aria-label="Top three" class="mt-12 grid grid-cols-3 items-end gap-3 md:mt-16 md:gap-8">
+    <% sazumi_podium.forEach((sazumi_row, sazumi_index) => { %>
+      <li class="min-w-0 text-center <%= sazumi_places[sazumi_index].split(' ')[0] %>">
+        <p class="truncate font-semibold md:text-xl"><a href="/u/<%= sazumi_row.username %>" class="hover:underline"><%= sazumi_row.username %></a></p>
+        <p class="font-bold leading-tight tracking-tight tabular-nums <%= sazumi_index ? 'text-3xl md:text-5xl' : 'text-4xl md:text-7xl' %>"><%= sazumi_row.wpm %></p>
+        <p class="text-sm text-muted tabular-nums"><%= sazumi_row.accuracy %>%</p>
+        <div class="relative mt-4 border-t-4 pt-2 <%= sazumi_heights[sazumi_index] %> <%= sazumi_places[sazumi_index].split(' ')[1] %> <%= sazumi_index ? 'border-ink' : 'border-eye text-eye' %>">
+          <% if (!sazumi_index) { %>
+            <svg class="absolute -top-4 left-0 h-3.5 w-full fill-eye" aria-hidden="true"><svg viewBox="0 0 20 14" preserveAspectRatio="xMinYMax meet"><path d="M0 14V0l18 14z" /></svg><svg viewBox="0 0 20 14" preserveAspectRatio="xMaxYMax meet"><path d="M20 14V0L2 14z" /></svg></svg>
+          <% } %>
+          <span class="text-2xl font-bold md:text-4xl"><%= sazumi_row.position %></span>
+        </div>
+      </li>
+    <% }) %>
+  </ol>
+<% } %>
+
+<% if (sazumi_position && !sazumi_rows.some((sazumi_row) => sazumi_row.user_id === sazumi_position.user_id)) { %>
+  <p class="mt-10 font-semibold text-eye">You are number <%= sazumi_position.position %> with <%= sazumi_position.wpm %> WPM</p>
+<% } %>
+
+<% if (sazumi_rows.length) { %>
+  <table class="mt-8 w-full table-fixed text-left tabular-nums">
+    <thead class="border-b border-line text-sm text-muted">
+      <tr>
+        <th scope="col" class="w-12 py-3 font-normal md:w-20">Rank</th>
+        <th scope="col" class="py-3 font-normal">User</th>
+        <th scope="col" class="w-16 py-3 text-right font-normal md:w-28">WPM</th>
+        <th scope="col" class="w-20 py-3 text-right font-normal md:w-32">Accuracy</th>
+        <th scope="col" class="hidden w-32 py-3 text-right font-normal md:table-cell">Best score</th>
+        <th scope="col" class="hidden w-32 py-3 text-right font-normal md:table-cell">Device</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const sazumi_row of sazumi_rows) { const sazumi_isMe = sazumi_user?.id === sazumi_row.user_id; %>
+        <tr data-row="<%= sazumi_row.username %>" class="h-14 <%= sazumi_isMe ? 'text-eye' : '' %>"<% if (sazumi_isMe) { %> aria-current="true"<% } %>>
+          <td class="<%= sazumi_isMe ? '' : 'text-muted' %>"><%= sazumi_row.position %></td>
+          <td class="truncate pr-2 font-semibold"><a href="/u/<%= sazumi_row.username %>" class="hover:underline"><%= sazumi_row.username %></a><% if (sazumi_isMe) { %> <span class="font-normal">(you)</span><% } %></td>
+          <td class="text-right text-lg font-bold"><%= sazumi_row.wpm %></td>
+          <td class="text-right"><%= sazumi_row.accuracy %>%</td>
+          <td class="hidden text-right md:table-cell"><%= sazumi_row.best %></td>
+          <td class="hidden text-right md:table-cell"><%= sazumi_labels[sazumi_row.device] %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+<% } else { %>
+  <p class="py-24 text-center text-lg text-muted"><%= sazumi_search ? 'No one by that name here.' : 'No scores yet. Take the first spot.' %></p>
+<% } %>
+
+<%- include('pager', { sazumi_page, sazumi_pages, sazumi_link }) %>

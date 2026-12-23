@@ -1,0 +1,8 @@
+<dialog id="<%= sazumi_id %>" aria-labelledby="<%= sazumi_id %>-title" class="m-auto w-[min(26rem,calc(100%-2.5rem))] rounded-xl bg-coat p-7 text-ink">
+  <h2 id="<%= sazumi_id %>-title" class="text-2xl font-bold tracking-tight"><%= sazumi_heading %></h2>
+  <p class="mt-3 text-muted"><%= sazumi_text %></p>
+  <div class="mt-7 flex justify-end gap-2">
+    <form method="dialog"><button class="btn-plain">Cancel</button></form>
+    <form method="post" action="<%= sazumi_action %>"><% if (locals.sazumi_choice) { %><input type="hidden" name="action" value="<%= sazumi_choice %>"><% } %><button class="btn bg-nose hover:bg-ink"><%= sazumi_button %></button></form>
+  </div>
+</dialog>

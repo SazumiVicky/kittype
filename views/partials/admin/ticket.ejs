@@ -1,0 +1,7 @@
+<% const sazumi_name = sazumi_ticket.names.user_id; const sazumi_base = `/admin/support/${sazumi_ticket._id}`; %>
+<h2 class="mt-10 text-2xl font-bold tracking-tight">Chat with <% if (sazumi_name) { %><a href="/admin/users/<%= sazumi_ticket.user_id %>" class="text-link"><%= sazumi_name %></a><% } else { %>a guest<% } %></h2>
+<%- include('../chat', { sazumi_source: `${sazumi_base}/messages`, sazumi_action: `${sazumi_base}/reply`, sazumi_messages: sazumi_ticket.messages, sazumi_side: 'admin', sazumi_other: sazumi_name || 'Guest' }) %>
+<form method="post" action="<%= sazumi_base %>/status" class="-ml-4 mt-4 flex">
+  <button name="status" value="<%= sazumi_ticket.status === 'closed' ? 'open' : 'closed' %>" class="btn-plain"><%= sazumi_ticket.status === 'closed' ? 'Reopen' : 'Close' %></button>
+  <button name="status" value="delete" class="btn-plain hover:text-nose">Delete</button>
+</form>

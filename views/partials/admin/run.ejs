@@ -1,0 +1,13 @@
+<li class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3">
+  <div class="min-w-0">
+    <p class="tabular-nums"><% if (sazumi_owner) { %><a href="/admin/users/<%= sazumi_row.user_id %>" class="font-semibold hover:underline"><%= sazumi_owner %></a> <% } %><span class="text-lg font-bold"><%= sazumi_row.wpm %></span> WPM, <%= sazumi_row.accuracy %>%, <%= sazumi_row.duration %><%= sazumi_row.mode === 'words' ? ' words' : 's' %>, <%= sazumi_row.device %></p>
+    <p class="text-sm text-muted"><%= sazumi_date(sazumi_row.created_at) %>, suspicion <%= sazumi_row.suspicion %><% if (sazumi_row.reasons.length) { %>, <%= sazumi_row.reasons.join(', ').replaceAll('_', ' ') %><% } %></p>
+  </div>
+  <form method="post" action="/admin/results/<%= sazumi_row._id %>" class="-ml-4 flex items-center">
+    <input type="hidden" name="back" value="<%= sazumi_back %>">
+    <span class="px-4 text-sm <%= sazumi_row.status === 'legitimate' ? 'text-muted' : 'text-nose' %>"><%= { legitimate: 'Counted', suspicious: 'On hold', rejected: 'Rejected' }[sazumi_row.status] %></span>
+    <% if (sazumi_row.status !== 'legitimate') { %><button name="action" value="approve" class="btn-plain hover:text-eye">Approve</button><% } %>
+    <% if (sazumi_row.status !== 'rejected') { %><button name="action" value="reject" class="btn-plain hover:text-nose">Reject</button><% } %>
+    <button name="action" value="delete" class="btn-plain hover:text-nose">Delete</button>
+  </form>
+</li>

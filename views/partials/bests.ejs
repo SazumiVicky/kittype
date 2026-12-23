@@ -1,0 +1,10 @@
+<% const sazumi_devices = { desktop: 'Desktop', mobile: 'Mobile' }; %>
+<h2 class="mt-12 text-2xl font-bold tracking-tight">Personal bests</h2>
+<dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+  <% for (const sazumi_best of sazumi_bests) { %>
+    <div class="flex flex-col-reverse">
+      <dt class="text-sm text-muted"><%= sazumi_devices[sazumi_best.device] %>, <%= sazumi_best.duration %><%= sazumi_best.mode === 'words' ? ' words' : 's' %></dt>
+      <dd class="text-5xl font-bold tracking-tight tabular-nums"><%= sazumi_best.wpm %></dd>
+    </div>
+  <% } %>
+</dl>

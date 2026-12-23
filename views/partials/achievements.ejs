@@ -1,0 +1,12 @@
+<h2 class="mt-14 text-2xl font-bold tracking-tight">Achievements</h2>
+<ul class="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
+  <% for (const sazumi_item of sazumi_items) { %>
+    <li class="flex items-start gap-3 <%= sazumi_item.earned ? '' : 'text-muted' %>">
+      <span class="mt-0.5 <%= sazumi_item.earned ? 'text-eye' : '' %>"><%- sazumi_icon(sazumi_item.icon) %></span>
+      <div class="min-w-0">
+        <p class="font-semibold leading-tight"><%= sazumi_item.name %></p>
+        <p class="mt-1 text-sm text-muted"><%= sazumi_item.text %><% if (!sazumi_item.earned) { %><span class="sr-only">, not earned yet</span><% } %></p>
+      </div>
+    </li>
+  <% } %>
+</ul>

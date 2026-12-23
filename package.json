@@ -1,0 +1,27 @@
+{
+  "name": "kittype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tailwindcss -i src/styles/app.css -o public/css/app.css --minify",
+    "prestart": "npm run build",
+    "start": "node server.js",
+    "watch": "tailwindcss -i src/styles/app.css -o public/css/app.css --watch",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/sometype-mono": "^5.3.1",
+    "@phosphor-icons/core": "^2.1.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "mongoose": "^9.13.6",
+    "tailwindcss": "^4.3.5"
+  }
+}

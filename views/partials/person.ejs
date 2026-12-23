@@ -1,0 +1,17 @@
+<%
+const sazumi_links = Object.entries(sazumi_socials)
+  .filter(([sazumi_name]) => sazumi_person[sazumi_name])
+  .map(([sazumi_name, sazumi_social]) => [sazumi_social.url + sazumi_person[sazumi_name], sazumi_social.icon, sazumi_person[sazumi_name], sazumi_social.label]);
+if (sazumi_person.website) sazumi_links.unshift([sazumi_person.website, 'globe', sazumi_person.website.replace(/^https?:\/\/(www\.)?|\/$/g, ''), 'Website']);
+const sazumi_joined = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(sazumi_person.created_at);
+%>
+<h1 class="break-words text-4xl font-bold tracking-tight md:text-6xl"><%= sazumi_person.display_name || sazumi_person.username %><% if (sazumi_person.banned_until > Date.now()) { %> <%- include('label', { sazumi_text: 'Banned' }) %><% } %></h1>
+<p class="mt-2 text-muted">@<%= sazumi_person.username %>, joined <%= sazumi_joined %></p>
+<% if (sazumi_person.bio) { %><p class="mt-5 max-w-prose break-words text-lg"><%= sazumi_person.bio %></p><% } %>
+<% if (sazumi_links.length) { %>
+  <ul class="mt-4 flex flex-wrap gap-x-6">
+    <% for (const [sazumi_href, sazumi_name, sazumi_text, sazumi_label] of sazumi_links) { %>
+      <li class="min-w-0"><a href="<%= sazumi_href %>" target="_blank" rel="nofollow ugc noopener noreferrer" title="<%= sazumi_label %>" class="flex min-h-11 items-center gap-2 font-semibold text-muted transition-colors duration-200 hover:text-ink"><%- sazumi_icon(sazumi_name) %><span class="sr-only"><%= sazumi_label %></span><span class="truncate"><%= sazumi_text %></span></a></li>
+    <% } %>
+  </ul>
+<% } %>

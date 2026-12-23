@@ -1,0 +1,26 @@
+<% if (sazumi_reported) { %>
+  <p role="status" class="mt-12 font-semibold text-eye">Thanks. We will take a look.</p>
+<% } else if (!sazumi_user) { %>
+  <a href="/login" class="btn-plain -ml-4 mt-12">Log in to report this user</a>
+<% } else if (sazumi_user.id !== sazumi_person.id) { %>
+  <button type="button" data-open-modal="report-user" class="btn-plain -ml-4 mt-12">Report user</button>
+  <dialog id="report-user" aria-labelledby="report-user-title" class="m-auto w-[min(26rem,calc(100%-2.5rem))] rounded-xl bg-coat p-7 text-ink">
+    <h2 id="report-user-title" class="text-2xl font-bold tracking-tight">Report <%= sazumi_person.username %></h2>
+    <form method="post" action="/u/<%= sazumi_person.username %>/report" class="mt-6 flex flex-col gap-6">
+      <div>
+        <label for="reason" class="text-sm text-muted">Reason</label>
+        <select id="reason" name="reason" class="field">
+          <% for (const [sazumi_name, sazumi_label] of Object.entries(sazumi_reasons)) { %><option value="<%= sazumi_name %>"><%= sazumi_label %></option><% } %>
+        </select>
+      </div>
+      <div>
+        <label for="details" class="text-sm text-muted">Details, optional</label>
+        <textarea id="details" name="details" maxlength="500" rows="3" class="field h-auto resize-none py-2"></textarea>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close-modal class="btn-plain">Cancel</button>
+        <button class="btn">Send report</button>
+      </div>
+    </form>
+  </dialog>
+<% } %>

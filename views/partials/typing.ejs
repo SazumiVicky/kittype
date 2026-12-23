@@ -1,0 +1,57 @@
+<section data-test aria-label="Typing test">
+  <div data-quiet class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <h1 class="text-3xl font-bold tracking-tight md:text-5xl">Type fast. Stay sharp.</h1>
+    <div class="-ml-2 flex flex-wrap gap-x-6 md:ml-0">
+      <fieldset class="flex">
+        <legend class="sr-only">Test type</legend>
+        <% for (const [sazumi_mode, sazumi_label] of [['time', 'Time'], ['words', 'Words']]) { %>
+          <label class="choice">
+            <input type="radio" name="mode" value="<%= sazumi_mode %>" class="sr-only" <%= sazumi_mode === 'time' ? 'checked' : '' %>>
+            <%= sazumi_label %>
+          </label>
+        <% } %>
+      </fieldset>
+      <% for (const [sazumi_mode, sazumi_options] of Object.entries(sazumi_lengths)) { %>
+        <fieldset data-lengths="<%= sazumi_mode %>" class="flex" <%= sazumi_mode === 'time' ? '' : 'hidden' %>>
+          <legend class="sr-only"><%= sazumi_mode === 'time' ? 'Test length in seconds' : 'Number of words' %></legend>
+          <% sazumi_options.forEach((sazumi_option, sazumi_index) => { %>
+            <label class="choice">
+              <input type="radio" name="<%= sazumi_mode %>" value="<%= sazumi_option %>" class="sr-only" <%= sazumi_index === 1 ? 'checked' : '' %>>
+              <%= sazumi_option %><%= sazumi_mode === 'time' ? 's' : '' %>
+            </label>
+          <% }) %>
+        </fieldset>
+      <% } %>
+    </div>
+  </div>
+
+  <dl class="mt-8 grid grid-cols-[1fr_1fr_1fr_1.4fr_auto] gap-2 md:mt-14 md:flex md:gap-12">
+    <% for (const [sazumi_key, sazumi_label, sazumi_value] of [['time', 'Time', '30'], ['wpm', 'WPM', '0'], ['cpm', 'CPM', '0'], ['accuracy', 'Accuracy', '100%'], ['errors', 'Errors', '0']]) { %>
+      <div class="flex flex-col-reverse">
+        <dt class="text-xs text-muted md:text-sm"><%= sazumi_label %></dt>
+        <dd data-live="<%= sazumi_key %>" class="text-2xl font-bold tabular-nums md:text-4xl <%= sazumi_key === 'time' ? 'text-eye' : '' %>"><%= sazumi_value %></dd>
+      </div>
+    <% } %>
+  </dl>
+
+  <div class="mt-5 h-0.5 bg-line md:mt-6" aria-hidden="true">
+    <div data-progress class="h-full origin-left scale-x-0 bg-eye transition-transform duration-100 ease-linear"></div>
+  </div>
+
+  <div data-stage class="relative mt-6 md:mt-8">
+    <div class="passage -mx-2 overflow-hidden px-2 font-mono">
+      <div data-words class="words"></div>
+    </div>
+    <label for="typing" class="sr-only">Type the passage shown</label>
+    <input id="typing" data-input type="text" aria-describedby="hint" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" class="absolute inset-0 size-full cursor-text text-base opacity-0">
+    <p data-tap class="absolute inset-0 grid cursor-text place-items-center text-lg font-semibold">
+      <span data-tap-text role="status">Loading your passage</span>
+    </p>
+  </div>
+
+  <div data-quiet class="mt-6 flex items-center justify-between">
+    <button type="button" data-restart class="btn-plain -ml-4"><%- sazumi_icon('arrow-clockwise') %> Restart</button>
+    <p id="hint" class="hidden text-muted md:block">Press Esc to restart</p>
+  </div>
+  <p data-quiet class="mt-4 text-sm text-muted">Text from <a href="https://simple.wikipedia.org" class="text-link">Simple English Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="text-link">CC BY-SA 4.0</a></p>
+</section>

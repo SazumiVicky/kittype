@@ -1,0 +1,11 @@
+<figure data-chart="<%= sazumi_kind %>" data-unit="<%= sazumi_unit %>" data-points="<%= JSON.stringify(sazumi_points) %>" aria-label="<%= sazumi_name %>" class="relative mt-5 h-48 md:h-60">
+  <div data-plot tabindex="0" role="img" aria-label="<%= sazumi_name %>. Use the arrow keys to read each value." class="h-full touch-pan-y"></div>
+  <div data-tip aria-live="polite" class="pointer-events-none absolute left-0 top-0 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-sm text-coat" hidden><strong></strong> <span></span></div>
+  <div class="sr-only">
+    <table>
+      <caption><%= sazumi_name %></caption>
+      <% for (const [sazumi_label, sazumi_value] of sazumi_points) { %><tr><th scope="row"><%= sazumi_label %></th><td><%= sazumi_value %> <%= sazumi_unit %></td></tr><% } %>
+    </table>
+  </div>
+</figure>
+<script type="module" src="/js/chart.js"></script>

@@ -1,0 +1,18 @@
+<%- include('../partials/top') %>
+<div class="w-full max-w-2xl pt-4 md:pt-8">
+  <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Notifications</h1>
+  <% if (sazumi_chat) { %><a href="/support" class="btn mt-8">Read <%= sazumi_chat %> new <%= sazumi_chat === 1 ? 'message' : 'messages' %> from support</a><% } %>
+  <% if (sazumi_items.length) { %>
+    <ul class="mt-8 divide-y divide-line">
+      <% for (const sazumi_item of sazumi_items) { %>
+        <li><a href="<%= sazumi_item.link %>" class="block py-4 hover:text-eye">
+          <span class="block break-words <%= sazumi_item.read ? '' : 'font-bold' %>"><%= sazumi_item.text %></span>
+          <span class="mt-1 block text-sm text-muted"><% if (!sazumi_item.read) { %><span class="font-semibold text-nose">New</span>, <% } %><%= sazumi_date(sazumi_item.created_at) %></span>
+        </a></li>
+      <% } %>
+    </ul>
+  <% } else if (!sazumi_chat) { %>
+    <p class="mt-8 text-lg text-muted">Nothing new. We will let you know.</p>
+  <% } %>
+</div>
+<%- include('../partials/bottom') %>

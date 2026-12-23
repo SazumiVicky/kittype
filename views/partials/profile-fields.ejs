@@ -1,0 +1,22 @@
+<div>
+  <label for="display_name" class="text-sm text-muted">Name</label>
+  <input id="display_name" name="display_name" value="<%= sazumi_values.display_name %>" maxlength="30" autocomplete="nickname" class="field">
+</div>
+<div>
+  <label for="username" class="text-sm text-muted">Username</label>
+  <input id="username" name="username" value="<%= sazumi_values.username %>" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]+" title="Letters, numbers, and underscores" autocomplete="username" autocapitalize="off" spellcheck="false" class="field">
+</div>
+<div class="md:col-span-2">
+  <label for="bio" class="text-sm text-muted">Bio, up to 160 characters</label>
+  <textarea id="bio" name="bio" maxlength="160" rows="3" class="field h-auto resize-none py-2"><%= sazumi_values.bio %></textarea>
+</div>
+<div>
+  <label for="website" class="text-sm text-muted">Website</label>
+  <input id="website" name="website" value="<%= sazumi_values.website %>" maxlength="200" inputmode="url" placeholder="example.com" autocomplete="url" autocapitalize="off" spellcheck="false" class="field">
+</div>
+<% for (const [sazumi_name, sazumi_social] of Object.entries(sazumi_socials)) { %>
+  <div>
+    <label for="<%= sazumi_name %>" class="text-sm text-muted"><%= sazumi_social.label %></label>
+    <input id="<%= sazumi_name %>" name="<%= sazumi_name %>" value="<%= sazumi_values[sazumi_name] %>" maxlength="200" placeholder="Username or link" autocomplete="off" autocapitalize="off" spellcheck="false" class="field">
+  </div>
+<% } %>

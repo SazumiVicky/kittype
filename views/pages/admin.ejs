@@ -1,0 +1,16 @@
+<%- include('../partials/top') %>
+<%
+const sazumi_tabs = [['', 'Overview', ['overview']], ['/users', 'Users', ['users', 'user']], ['/results', 'Runs', ['results']], ['/reports', 'Reports', ['reports']], ['/support', 'Support', ['support', 'ticket']], ['/log', 'Log', ['log']]];
+%>
+<div class="flex items-end justify-between gap-4 pt-4 md:pt-8">
+  <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Admin</h1>
+  <form method="post" action="/admin/logout"><button class="btn-plain -mr-4 whitespace-nowrap">Log out</button></form>
+</div>
+<nav aria-label="Admin" class="-ml-2 mt-6 flex flex-wrap gap-x-2">
+  <% for (const [sazumi_href, sazumi_label, sazumi_sections] of sazumi_tabs) { const sazumi_count = sazumi_queues[sazumi_href.slice(1)]; %>
+    <a href="/admin<%= sazumi_href %>" class="choice gap-1.5"<% if (sazumi_sections.includes(sazumi_section)) { %> aria-current="page"<% } %>><%= sazumi_label %><% if (sazumi_count) { %> <span class="text-nose tabular-nums"><%= sazumi_count %></span><% } %></a>
+  <% } %>
+</nav>
+<% if (sazumi_notice) { %><p role="status" class="mt-6 font-semibold text-eye"><%= sazumi_notice %></p><% } %>
+<%- include(`../partials/admin/${sazumi_section}`) %>
+<%- include('../partials/bottom') %>

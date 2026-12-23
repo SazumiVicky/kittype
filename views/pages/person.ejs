@@ -1,0 +1,13 @@
+<%- include('../partials/top') %>
+<div class="pt-4 md:pt-8">
+  <%- include('../partials/person') %>
+  <% if (sazumi_bests.length) { %>
+    <%- include('../partials/bests') %>
+  <% } else { %>
+    <p class="mt-12 text-lg text-muted">No scores yet.</p>
+  <% } %>
+  <% const sazumi_earned = sazumi_stats.achievements.filter((sazumi_item) => sazumi_item.earned); %>
+  <% if (sazumi_earned.length) { %><%- include('../partials/achievements', { sazumi_items: sazumi_earned }) %><% } %>
+  <%- include('../partials/report') %>
+</div>
+<%- include('../partials/bottom') %>

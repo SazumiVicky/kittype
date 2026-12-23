@@ -1,0 +1,7 @@
+<% if (sazumi_pages > 1) { %>
+  <nav aria-label="Pages" class="mt-6 flex items-center justify-between">
+    <% if (sazumi_page > 1) { %><a href="<%= sazumi_link({ page: sazumi_page - 1 }) %>" data-board-link class="btn-plain -ml-4"><%- sazumi_icon('caret-left') %> Previous</a><% } else { %><span></span><% } %>
+    <p class="text-muted tabular-nums">Page <%= sazumi_page %> of <%= sazumi_pages %></p>
+    <% if (sazumi_page < sazumi_pages) { %><a href="<%= sazumi_link({ page: sazumi_page + 1 }) %>" data-board-link class="btn-plain -mr-4">Next <%- sazumi_icon('caret-right') %></a><% } else { %><span></span><% } %>
+  </nav>
+<% } %>

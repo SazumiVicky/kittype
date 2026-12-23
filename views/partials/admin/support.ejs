@@ -1,0 +1,14 @@
+<%- include('filters', { sazumi_key: 'status', sazumi_chosen: sazumi_status, sazumi_options: [['open', 'Open'], ['answered', 'Answered'], ['closed', 'Closed']] }) %>
+<% if (sazumi_list.rows.length) { %>
+  <ul class="mt-3 divide-y divide-line">
+    <% for (const sazumi_row of sazumi_list.rows) { %>
+      <li><a href="/admin/support/<%= sazumi_row._id %>" class="flex min-h-14 flex-wrap items-center justify-between gap-x-4 py-2 hover:text-eye">
+        <span class="min-w-0 max-w-full truncate"><span class="font-semibold"><%= sazumi_row.names.user_id || 'Guest' %></span> <span class="text-muted"><%= sazumi_row.messages[0]?.text %></span></span>
+        <span class="text-sm text-muted"><%= sazumi_date(sazumi_row.updated_at) %></span>
+      </a></li>
+    <% } %>
+  </ul>
+<% } else { %>
+  <p class="py-16 text-muted">No messages here.</p>
+<% } %>
+<%- include('../pager', { sazumi_page: sazumi_list.page, sazumi_pages: sazumi_list.pages, sazumi_link }) %>

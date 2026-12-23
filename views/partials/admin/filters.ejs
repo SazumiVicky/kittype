@@ -1,0 +1,5 @@
+<nav aria-label="Filter" class="-ml-2 mt-6 flex flex-wrap">
+  <% for (const [sazumi_value, sazumi_label] of sazumi_options) { %>
+    <a href="<%= sazumi_link({ [sazumi_key]: sazumi_value }) %>" class="choice"<% if (sazumi_value === sazumi_chosen) { %> aria-current="true"<% } %>><%= sazumi_label %></a>
+  <% } %>
+</nav>

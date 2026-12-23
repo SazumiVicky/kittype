@@ -1,0 +1,12 @@
+<%
+const sazumi_links = [
+  ['/', 'Test'],
+  ['/leaderboard', 'Leaderboard'],
+  ['/fair-play', 'Fair play'],
+  ['/support', 'Support'],
+  sazumi_user ? ['/profile', sazumi_user.username] : ['/login', 'Log in']
+];
+%>
+<% for (const [sazumi_href, sazumi_label] of sazumi_links) { %>
+  <a href="<%= sazumi_href %>" class="choice -ml-2 md:ml-0"<% if (sazumi_path === sazumi_href) { %> aria-current="page"<% } %>><%= sazumi_label %><% if (sazumi_user && sazumi_href === '/support') { %><span data-unread class="ml-1.5 rounded-full bg-nose px-2 text-sm text-coat tabular-nums" hidden></span><% } %></a>
+<% } %>
